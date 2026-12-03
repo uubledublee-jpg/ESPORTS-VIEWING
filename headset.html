@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VR Headset · 3D model · Immersive Esports Viewing · Group 5</title>
+<meta name="description" content="Interactive 3D model of the VR headset for online esports fans: parts, sizes and weight. ISDN 1001 Group 5, HKUST.">
+<meta name="author" content="ISDN 1001 Group 5">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">
+{ "imports": {
+    "three": "./vendor/three/build/three.module.js",
+    "three/addons/": "./vendor/three/examples/jsm/"
+} }
+</script>
+</head>
+<body class="page-viewer" data-page="headset">
+<div class="sheet">
+<div class="sheet-inner">
+  <div class="zones-top" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+  <div class="zones-side" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+
+  <header class="sheet-head">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">Immersive Esports Viewing<small>ISDN 1001 · Group 5</small></span>
+    </a>
+    <ul class="nav">
+      <li><a href="index.html">SyncBand</a></li>
+      <li><a href="stadium.html">Stadium</a></li>
+      <li><a href="headset.html" aria-current="page">VR Headset</a></li>
+    </ul>
+  </header>
+
+  <main class="viewer-layout">
+    <section class="viewport-col" aria-label="3D model">
+      <div class="toolbar">
+        <div class="group" role="group" aria-label="Camera views">
+          <button class="btn" data-view="iso" aria-pressed="true">3D</button>
+          <button class="btn" data-view="front" aria-pressed="false">Front</button>
+          <button class="btn" data-view="side" aria-pressed="false">Side</button>
+          <button class="btn" data-view="top" aria-pressed="false">Top</button>
+          <button class="btn" data-view="rear" aria-pressed="false">Rear</button>
+        </div>
+      </div>
+
+      <div id="viewport" class="grid-bg">
+        <div class="dim-labels" id="dim-labels"></div>
+        <div class="vp-corner tl"><span id="vp-mode">Shaded</span></div>
+        <div class="vp-corner bl" aria-hidden="true">Drag to rotate · scroll to zoom</div>
+        <div id="hover-tag"></div>
+        <div id="loading">Loading CAD model…</div>
+      </div>
+
+      <div class="controls">
+        <div class="control">
+          <div class="control-head"><label class="label" for="explode">Exploded view</label><span class="val" id="explode-val">0%</span></div>
+          <input type="range" id="explode" min="0" max="100" value="0" step="1">
+        </div>
+        <div class="control">
+          <div class="switches">
+            <label class="switch"><input type="checkbox" id="xray"><span class="box"></span>X-ray</label>
+            <label class="switch"><input type="checkbox" id="dims"><span class="box"></span>Dimensions</label>
+            <label class="switch"><input type="checkbox" id="section"><span class="box"></span>Section</label>
+          </div>
+          <div class="cut-row" id="cut-row" hidden>
+            <label class="label" for="cut">Cut</label>
+            <input type="range" id="cut" min="-110" max="110" value="0" step="1" disabled>
+            <span class="val" id="cut-val">X +0.0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="panel" aria-label="Parts">
+      <div class="panel-section mass-line">
+        <span class="label">Mass, estimate</span><span class="val" id="mass-total">—</span>
+      </div>
+      <div class="panel-section parts-wrap">
+        <table class="parts" id="parts">
+          <thead><tr><th>No.</th><th>Part</th><th style="text-align:right">Qty</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="title-block">
+    <div><span class="tb-k">Project</span><span class="tb-v big">Immersive Esports Viewing</span></div>
+    <div class="tb-units"><span class="tb-k">Units</span><span class="tb-v">mm</span></div>
+  </footer>
+</div>
+</div>
+<script type="module" src="js/headset-viewer.js"></script>
+</body>
+</html>

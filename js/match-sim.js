@@ -27,10 +27,14 @@ function showTab(name) {
 }
 $('tab-btn-match').addEventListener('click', () => showTab('match'));
 $('tab-btn-parts').addEventListener('click', () => showTab('parts'));
-// clicking a part on the model opens the Parts tab so its card is visible
+// clicking a part on the model opens the Parts tab so its highlighted row is visible
+const partsBody = document.querySelector('#parts tbody');
+let lastSelected = null;
 new MutationObserver(() => {
-  if ($('spec').querySelector('.pn')) showTab('parts');
-}).observe($('spec'), { childList: true, subtree: true });
+  const row = partsBody.querySelector('tr.selected');
+  if (row && row !== lastSelected) showTab('parts');
+  lastSelected = row;
+}).observe(partsBody, { attributes: true, attributeFilter: ['class'], subtree: true });
 
 /* ---------- vibration trace (chart-recorder strip) ---------- */
 const TRACE_SECONDS = 6;
