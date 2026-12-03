@@ -1,0 +1,25 @@
+{
+  "game": "lol",
+  "events": [
+    {
+      "t": 5.0,
+      "event": "dragon",
+      "team": "Blue"
+    },
+    {
+      "t": 14.0,
+      "event": "fight",
+      "team": "Red"
+    },
+    {
+      "t": 26.0,
+      "event": "baron",
+      "team": "Blue"
+    },
+    {
+      "t": 40.0,
+      "event": "nexus",
+      "team": "Blue"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stadium · Immersive Esports Viewing · Group 5</title>
+<meta name="description" content="A simulated arena where every fan wears a SyncBand: match events and light shows across thousands of seats. ISDN 1001 Group 5, HKUST.">
+<meta name="author" content="ISDN 1001 Group 5">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">
+{ "imports": {
+    "three": "./vendor/three/build/three.module.js",
+    "three/addons/": "./vendor/three/examples/jsm/"
+} }
+</script>
+</head>
+<body class="page-viewer page-stadium" data-page="stadium">
+<div class="sheet">
+<div class="sheet-inner">
+  <div class="zones-top" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+  <div class="zones-side" aria-hidden="true"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+
+  <header class="sheet-head">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text">Immersive Esports Viewing<small>ISDN 1001 · Group 5</small></span>
+    </a>
+    <ul class="nav">
+      <li><a href="index.html">Index</a></li>
+      <li><a href="syncband.html">SyncBand</a></li>
+      <li><a href="stadium.html" aria-current="page">Stadium</a></li>
+      <li><span class="muted">VR Headset<span class="tag">In development</span></span></li>
+    </ul>
+  </header>
+
+  <main class="viewer-layout">
+    <section class="viewport-col" aria-label="Arena">
+      <div class="toolbar">
+        <div class="group" role="group" aria-label="Camera positions">
+          <button class="btn" data-cam="overview" aria-pressed="true">Overview</button>
+          <button class="btn" data-cam="stage" aria-pressed="false">From the stage</button>
+          <button class="btn" data-cam="seat" aria-pressed="false">From a seat</button>
+        </div>
+      </div>
+
+      <div id="viewport" class="arena">
+        <div class="section-labels" id="section-labels"></div>
+        <div class="vp-corner tl"><span id="cam-note"></span></div>
+        <div class="vp-corner bl" aria-hidden="true">Drag to look around · scroll to zoom</div>
+        <div id="loading">Building the arena…</div>
+      </div>
+    </section>
+
+    <aside class="panel" aria-label="Match">
+      <div id="match-panel"></div>
+    </aside>
+  </main>
+
+  <footer class="title-block">
+    <div><span class="tb-k">Project</span><span class="tb-v big">Immersive Esports Viewing</span></div>
+    <div><span class="tb-k">Group</span><span class="tb-v">Group 5 <span class="acc">·</span> ISDN 1001</span></div>
+    <div class="tb-rev">
+      <table class="rev">
+        <thead><tr><th>Rev</th><th>Change</th></tr></thead>
+        <tbody>
+          <tr><td>A</td><td>First shape</td></tr>
+          <tr><td>B</td><td>Module moved to underside, clasp added</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div><span class="tb-k">Sheet</span><span class="tb-v">3 of 3</span></div>
+    <div><span class="tb-k">Units</span><span class="tb-v">m</span></div>
+  </footer>
+</div>
+</div>
+<script type="module" src="js/stadium.js"></script>
+</body>
+</html>
